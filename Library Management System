@@ -1,0 +1,73 @@
+class Book:
+    def __init__(self, title):
+        self.title = title
+        self.available = True
+
+
+class Patron:
+    def __init__(self, name):
+        self.name = name
+        self.borrowed_books = []
+
+
+class Library:
+    def __init__(self):
+        self.books = []
+        self.patrons = []
+
+    def add_book(self, title):
+        book = Book(title)
+        self.books.append(book)
+        print(title, "added to library.")
+
+    def register_patron(self, name):
+        patron = Patron(name)
+        self.patrons.append(patron)
+        print(name, "registered.")
+
+    def issue_book(self, title, patron_name):
+        for book in self.books:
+            if book.title == title and book.available:
+                for patron in self.patrons:
+                    if patron.name == patron_name:
+                        book.available = False
+                        patron.borrowed_books.append(book.title)
+                        print(title, "issued to", patron_name)
+                        return
+        print("Book not available or patron not found.")
+
+    def return_book(self, title, patron_name):
+        for book in self.books:
+            if book.title == title:
+                for patron in self.patrons:
+                    if patron.name == patron_name:
+                        if title in patron.borrowed_books:
+                            book.available = True
+                            patron.borrowed_books.remove(title)
+                            print(title, "returned successfully.")
+                            return
+        print("Return failed.")
+
+    def show_books(self):
+        print("\nBooks in Library:")
+        for book in self.books:
+            status = "Available" if book.available else "Issued"
+            print(book.title, "-", status)
+
+
+# Main Program
+library = Library()
+
+library.add_book("Python Basics")
+library.add_book("Data Structures")
+
+library.register_patron("Rahul")
+library.register_patron("Amit")
+
+library.issue_book("Python Basics", "Rahul")
+
+library.show_books()
+
+library.return_book("Python Basics", "Rahul")
+
+library.show_books()
